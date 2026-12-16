@@ -67,8 +67,9 @@ function showVis(t){const e=document.getElementById('vis');if(e)e.textContent=t}
 function loadVis(){
  if(VISN){showVis(VISN);return}
  const base='https://visitasvereadores.goatcounter.com/counter/';
- const tentar=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{if(!j||j.count==null)throw 0;return j.count});
- tentar(base+'TOTAL.json').catch(()=>tentar(base+encodeURIComponent(location.pathname)+'.json')).then(n=>{VISN=n;showVis(n)}).catch(()=>showVis('indisponível no momento'));
+ const tentar=p=>fetch(base+encodeURIComponent(p)+'.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{const n=parseInt(String(j&&j.count).replace(/\D/g,''),10);if(isNaN(n))throw 0;return n});
+ const p=location.pathname,cand=['TOTAL',p,p.replace(/index\.html$/,''),'/'].filter((x,i,l)=>l.indexOf(x)===i);
+ Promise.allSettled(cand.map(tentar)).then(r=>{const ok=r.filter(x=>x.status==='fulfilled').map(x=>x.value);if(!ok.length){showVis('indisponível no momento');return}const n=Math.max(...ok);VISN=n.toLocaleString('pt-BR');showVis(VISN)});
 }
 const ZAP=`<section class="zap" aria-labelledby="zt"><h2 id="zt">Receba novidades no grupo do WhatsApp</h2><p>Entre no grupo para acompanhar o que os vereadores de Itumbiara estão fazendo.</p><p>A entrada é voluntária. Você pode sair do grupo quando quiser.</p><p>Ao entrar, seu nome e seu número de telefone ficam visíveis para os outros participantes, como em qualquer grupo do WhatsApp.</p><a class="bt" href="https://chat.whatsapp.com/Jegu7ETAosHB0vjQ2NDW66" target="_blank" rel="noopener noreferrer">Entrar no grupo do WhatsApp</a><p class="fn">Este site conta as visitas de forma anônima, sem cookies e sem guardar dados pessoais, só para saber quantas pessoas o visitam.</p></section>`;
 function home(){
