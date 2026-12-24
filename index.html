@@ -223,20 +223,7 @@ const RODAPE=`<footer><p>Site independente, feito a partir de dados públicos of
 <p id="sugestao-status" role="status"></p>
 </form></section>
 <p class="frase">Uma população que não fiscaliza não sabe cobrar.</p></footer>
-<script>
-document.addEventListener('submit',async e=>{
- if(e.target.id!=='form-sugestao')return;
- e.preventDefault();
- const f=e.target,st=document.getElementById('sugestao-status');
- st.textContent='Enviando...';
- try{
-  const r=await fetch('https://formsubmit.co/ajax/walterbarra@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({nome:f.nome.value||'(anônimo)',email:f.email.value||'(não informado)',mensagem:f.mensagem.value,_subject:'Sugestão/crítica — Radar dos Vereadores'})});
-  if(!r.ok)throw new Error(r.status);
-  st.textContent='✅ Sugestão enviada. Obrigado por fiscalizar com a gente!';
-  f.reset();
- }catch(err){st.textContent='Não foi possível enviar agora. Tente de novo em instantes.';}
-});
-</script>`;
+`;
 
 function home(){
  document.title='O que fazem os vereadores de Itumbiara?';
@@ -282,6 +269,20 @@ addEventListener('hashchange',route);route();
 
 </script>
 <!-- Contador de visitas (GoatCounter): painel em visitasvereadores.goatcounter.com -->
-<script data-goatcounter="https://visitasvereadores.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://visitasvereadores.goatcounter.com/count" async src="//gc.zgo.at/count.js">
+document.addEventListener('submit',async e=>{
+ if(e.target.id!=='form-sugestao')return;
+ e.preventDefault();
+ const f=e.target,st=document.getElementById('sugestao-status');
+ st.textContent='Enviando...';
+ try{
+  const r=await fetch('https://formsubmit.co/ajax/walterbarra@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({nome:f.nome.value||'(anônimo)',email:f.email.value||'(não informado)',mensagem:f.mensagem.value,_subject:'Sugestão/crítica — Radar dos Vereadores'})});
+  if(!r.ok)throw new Error(r.status);
+  st.textContent='✅ Sugestão enviada. Obrigado por fiscalizar com a gente!';
+  f.reset();
+ }catch(err){st.textContent='Não foi possível enviar agora. Tente de novo em instantes.';}
+});
+
+</script>
 </body>
 </html>
