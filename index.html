@@ -59,7 +59,7 @@ footer{border-top:1px solid #3a2f1a;margin-top:36px;padding-top:18px;color:#cbbd
 .vis{color:#cbbd97;font-size:.9rem}
 @media(max-width:560px){h1{font-size:1.55rem}.nota{font-size:1.8rem}}
 
-</style>
+.sugestoes{max-width:640px;margin:28px auto;text-align:left}.sugestoes input,.sugestoes textarea{width:100%;box-sizing:border-box;margin:6px 0;padding:12px;border-radius:10px;border:1px solid #555;background:rgba(255,255,255,.06);color:inherit;font:inherit}</style>
 </head>
 <body>
 <main id="app"></main>
@@ -213,7 +213,30 @@ function ligaBotoesProjeto(){document.querySelectorAll('[data-proj]').forEach(b=
 
 const RODAPE=`<footer><p>Site independente, feito a partir de dados públicos oficiais da Câmara Municipal de Itumbiara. Os resumos e as notas contam com ajuda de inteligência artificial e podem conter erros — confira sempre a fonte oficial.</p>
 <p>Ainda não acompanhamos votações, presenças, emendas e gastos; só as proposições da legislatura atual.</p>
-<p class="frase">Uma população que não fiscaliza não sabe cobrar.</p></footer>`;
+<section class="sugestoes"><h2>✉️ Sugestões e críticas</h2>
+<p>Tem uma sugestão para o Radar, uma crítica ou uma denúncia sobre a Câmara? Escreva aqui — vai direto para o nosso e-mail.</p>
+<form id="form-sugestao">
+<input name="nome" placeholder="Seu nome (opcional)" autocomplete="name">
+<input name="email" type="email" placeholder="Seu e-mail (opcional, para respondermos)" autocomplete="email">
+<textarea name="mensagem" required rows="4" placeholder="Escreva sua sugestão ou crítica..."></textarea>
+<button class="bt" type="submit">Enviar sugestão</button>
+<p id="sugestao-status" role="status"></p>
+</form></section>
+<p class="frase">Uma população que não fiscaliza não sabe cobrar.</p></footer>
+<script>
+document.addEventListener('submit',async e=>{
+ if(e.target.id!=='form-sugestao')return;
+ e.preventDefault();
+ const f=e.target,st=document.getElementById('sugestao-status');
+ st.textContent='Enviando...';
+ try{
+  const r=await fetch('https://formsubmit.co/ajax/walterbarra@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({nome:f.nome.value||'(anônimo)',email:f.email.value||'(não informado)',mensagem:f.mensagem.value,_subject:'Sugestão/crítica — Radar dos Vereadores'})});
+  if(!r.ok)throw new Error(r.status);
+  st.textContent='✅ Sugestão enviada. Obrigado por fiscalizar com a gente!';
+  f.reset();
+ }catch(err){st.textContent='Não foi possível enviar agora. Tente de novo em instantes.';}
+});
+</script>`;
 
 function home(){
  document.title='O que fazem os vereadores de Itumbiara?';
