@@ -193,26 +193,27 @@ function busca(){
  return `<h2>🔍 Buscar projetos</h2>
  <div class="f"><input id="q" type="search" placeholder="Buscar por palavra, número ou vereador" aria-label="Buscar">
  <select id="ftema" aria-label="Tema"><option value="">Todos os temas</option>${temas.map(t=>`<option>${t}</option>`).join('')}</select>
- <select id="ftipo" aria-label="Tipo"><option value="">Todos os tipos</option>${tipos.map(t=>`<option>${t}</option>`).join('')}</select></div>
+ <select id="ftipo" aria-label="Tipo"><option value="">Todos os tipos</option>${tipos.map(t=>`<option>${t}</option>`).join('')}</select>
+ <select id="fver" aria-label="Vereador"><option value="">Todos os vereadores</option>${V.map(v=>`<option value="${v.s}">${v.n}</option>`).join('')}</select></div>
  <p class="mt" id="cnt" aria-live="polite"></p><ul class="props" id="lista"></ul>`;
 }
 function ligaBusca(){
  const draw=()=>{
-  const q=$('#q').value.toLowerCase().trim(),tema=$('#ftema').value,tipo=$('#ftipo').value;
-  const r=TODAS.filter(x=>(!tema||x.d.g===tema)&&(!tipo||x.d.t===tipo)&&(!q||(x.d.e+' '+x.d.n+' '+x.v.n).toLowerCase().includes(q)))
+  const q=$('#q').value.toLowerCase().trim(),tema=$('#ftema').value,tipo=$('#ftipo').value,ver=$('#fver').value;
+  const r=TODAS.filter(x=>(!ver||x.v.s===ver)&&(!tema||x.d.g===tema)&&(!tipo||x.d.t===tipo)&&(!q||(x.d.e+' '+x.d.n+' '+x.v.n).toLowerCase().includes(q)))
    .sort((a,b)=>dt(b.d.ap)-dt(a.d.ap));
-  $('#cnt').textContent=`${r.length} de ${TODAS.length} projetos`+(r.length>100?' (mostrando as 100 mais recentes)':'');
-  $('#lista').innerHTML=r.slice(0,100).map(x=>`<li class="prop"><b>${x.v.n}</b> — ${(TIPO[x.d.t]||[x.d.t])[0]} ${x.d.n} ${x.d.g==='Homenagens'?'<span class="selo">🏅 Só homenagem</span>':''}
+  $('#cnt').textContent=`${r.length} de ${TODAS.length} projetos`+(r.length>10?' (mostrando os 10 mais recentes)':'');
+  $('#lista').innerHTML=r.slice(0,10).map(x=>`<li class="prop"><b>${x.v.n}</b> — ${(TIPO[x.d.t]||[x.d.t])[0]} ${x.d.n} ${x.d.g==='Homenagens'?'<span class="selo">🏅 Só homenagem</span>':''}
    <p>${resumo(x.d)}</p><p class="mt">Apresentado em ${x.d.ap} · Nota ${x.d.p}/10 · ${SIT[x.d.s]||x.d.s} · ${x.d.g.replace('Propostas de lei','Projetos de lei')}</p>
-   <button class="bt sec" data-proj="${x.v.s}|${x.d.n}">🔎 Ver o projeto</button></li>`).join('')||'<li class="prop">Nenhuma projeto com esses filtros.</li>';
+   <button class="bt sec" data-proj="${x.v.s}|${x.d.n}">🔎 Ver o projeto</button></li>`).join('')||'<li class="prop">Nenhum projeto com esses filtros.</li>';
   ligaBotoesProjeto();
  };
- ['#q','#ftema','#ftipo'].forEach(i=>$(i).addEventListener('input',draw));draw();
+ ['#q','#ftema','#ftipo','#fver'].forEach(i=>$(i).addEventListener('input',draw));draw();
 }
 function ligaBotoesProjeto(){document.querySelectorAll('[data-proj]').forEach(b=>b.onclick=()=>abreProjeto(b.dataset.proj))}
 
 const RODAPE=`<footer><p>Site independente, feito a partir de dados públicos oficiais da Câmara Municipal de Itumbiara. Os resumos e as notas contam com ajuda de inteligência artificial e podem conter erros — confira sempre a fonte oficial.</p>
-<p>Ainda não acompanhamos votações, presenças, emendas e gastos; só as projetos da legislatura atual.</p>
+<p>Ainda não acompanhamos votações, presenças, emendas e gastos; só os projetos da legislatura atual.</p>
 <section class="sugestoes"><h2>✉️ Sugestões e críticas</h2>
 <p>Tem uma sugestão para o Radar, uma crítica ou uma denúncia sobre a Câmara? Escreva aqui — vai direto para o nosso e-mail.</p>
 <form id="form-sugestao">
@@ -260,7 +261,7 @@ function page(v){
   $('#cnt').textContent=`${r.length} de ${D.length} projetos`;
   G.forEach((g,i)=>{const x=r.filter(d=>d.g===g[0]),el=$('#g'+i);
    el.querySelector('.gc').textContent=x.length;
-   el.querySelector('.gl').innerHTML=x.length?x.map(d=>`<li class="prop"><b>${(TIPO[d.t]||[d.t])[0]} ${d.n}</b> ${d.g==='Homenagens'?'<span class="selo">🏅 Só homenagem</span>':''}<p>${esc(d.e)}</p>${d.sg?`<p class="mt"><b>Tipo de homenagem:</b> ${d.sg}</p>`:''}<p class="mt">Apresentado em ${d.ap} · Nota ${d.p}/10 · <b>${SIT[d.s]||d.s}</b></p><a class="bt sec" target="_blank" rel="noopener" href="${link(v,d)}">🏛️ Ver no site da Câmara</a></li>`).join(''):`<li class="prop">${(g[2]&&!q&&!a)?g[2]:'Nenhuma projeto neste grupo com esses filtros.'}</li>`;
+   el.querySelector('.gl').innerHTML=x.length?x.map(d=>`<li class="prop"><b>${(TIPO[d.t]||[d.t])[0]} ${d.n}</b> ${d.g==='Homenagens'?'<span class="selo">🏅 Só homenagem</span>':''}<p>${esc(d.e)}</p>${d.sg?`<p class="mt"><b>Tipo de homenagem:</b> ${d.sg}</p>`:''}<p class="mt">Apresentado em ${d.ap} · Nota ${d.p}/10 · <b>${SIT[d.s]||d.s}</b></p><a class="bt sec" target="_blank" rel="noopener" href="${link(v,d)}">🏛️ Ver no site da Câmara</a></li>`).join(''):`<li class="prop">${(g[2]&&!q&&!a)?g[2]:'Nenhum projeto neste grupo com esses filtros.'}</li>`;
    if(q&&x.length)el.open=true});};
  ['#q','#fa'].forEach(i=>$(i).addEventListener('input',draw));draw();
 }
