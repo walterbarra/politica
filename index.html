@@ -59,7 +59,9 @@ footer{border-top:1px solid #3a2f1a;margin-top:36px;padding-top:18px;color:#cbbd
 .vis{color:#cbbd97;font-size:.9rem}
 @media(max-width:560px){h1{font-size:1.55rem}.nota{font-size:1.8rem}}
 
-.sugestoes{max-width:640px;margin:28px auto;text-align:left}.sugestoes input,.sugestoes textarea{width:100%;box-sizing:border-box;margin:6px 0;padding:12px;border-radius:10px;border:1px solid #555;background:rgba(255,255,255,.06);color:inherit;font:inherit}</style>
+.sugestoes{max-width:640px;margin:28px auto;text-align:left}.sugestoes input,.sugestoes textarea{width:100%;box-sizing:border-box;margin:6px 0;padding:12px;border-radius:10px;border:1px solid #555;background:rgba(255,255,255,.06);color:inherit;font:inherit}.radar{flex:none;margin-left:auto}.radar .sweep{transform-origin:32px 32px;animation:varredura 4s linear infinite}@keyframes varredura{to{transform:rotate(360deg)}}.radar .blip{animation:pulso 2s ease-in-out infinite}.radar .b2{animation-delay:.7s}.radar .b3{animation-delay:1.3s}@keyframes pulso{0%,100%{opacity:.25}50%{opacity:1}}
+.comp{display:grid;grid-template-columns:1fr 1fr;gap:16px}.comp select{width:100%;padding:12px;border-radius:10px;border:1px solid #4a3a17;background:#14100a;color:#f5ead2;font:inherit;margin-bottom:10px}.comp .linha-c{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #332913}.comp .linha-c b{color:#ffd873;white-space:nowrap}@media(max-width:560px){.comp{grid-template-columns:1fr}}
+.graf{margin-top:14px}.graf .gl2{display:flex;align-items:center;gap:10px;margin:8px 0}.graf .gn{min-width:130px;font-weight:700}.graf .gb{flex:1;height:22px;background:#332913;border-radius:8px;overflow:hidden}.graf .gb i{display:block;height:100%;background:linear-gradient(90deg,#b8860b,#ffd873);transition:width .6s}.graf small{color:#cbbd97;white-space:nowrap}</style>
 </head>
 <body>
 <main id="app"></main>
@@ -88,7 +90,7 @@ function loadVis(){
 }
 const ZAP=`<section class="zap" aria-labelledby="zt"><h2 id="zt">Receba novidades no grupo do WhatsApp</h2><p>Entre no grupo para acompanhar o que os vereadores de Itumbiara estão fazendo.</p><p>A entrada é voluntária. Você pode sair do grupo quando quiser.</p><p>Ao entrar, seu nome e seu número de telefone ficam visíveis para os outros participantes, como em qualquer grupo do WhatsApp.</p><a class="bt" href="https://chat.whatsapp.com/Jegu7ETAosHB0vjQ2NDW66" target="_blank" rel="noopener noreferrer">Entrar no grupo do WhatsApp</a><p class="fn">Este site conta as visitas de forma anônima, sem cookies e sem guardar dados pessoais, só para saber quantas pessoas o visitam.</p></section>`;
 
-const BR=`<a class="brand" href="#" aria-label="Radar dos Vereadores de Itumbiara, página inicial"><svg viewBox="0 0 64 64" width="52" height="52" aria-hidden="true"><g fill="none" stroke="#f2c14e" stroke-width="2.5"><circle cx="32" cy="32" r="28"/><circle cx="32" cy="32" r="18.5"/><circle cx="32" cy="32" r="9"/></g><path d="M32 4V60M4 32H60" stroke="#f2c14e" stroke-width="1" opacity=".35"/><path d="M32 32V4A28 28 0 0 1 51.8 12.2Z" fill="#f2c14e" opacity=".85"/><circle cx="42" cy="21.5" r="3" fill="#ffd873"/></svg><span><b>Radar dos Vereadores</b><i>de Itumbiara</i></span></a>`;
+const BR=`<a class="brand" href="#" aria-label="Radar dos Vereadores de Itumbiara, página inicial"><svg class="radar" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><g fill="none" stroke="#f2c14e" stroke-width="2.5"><circle cx="32" cy="32" r="28"/><circle cx="32" cy="32" r="18.5"/><circle cx="32" cy="32" r="9"/></g><path d="M32 4V60M4 32H60" stroke="#f2c14e" stroke-width="1" opacity=".35"/><g class="sweep"><path d="M32 32V4A28 28 0 0 1 51.8 12.2Z" fill="#f2c14e" opacity=".55"/></g><circle class="blip" cx="42" cy="21.5" r="3" fill="#ffd873"/><circle class="blip b2" cx="20" cy="44" r="2.4" fill="#ffd873"/><circle class="blip b3" cx="46" cy="46" r="2" fill="#ffd873"/></svg><span><b>Radar dos Vereadores de Itumbiara</b><i>Uma população que não fiscaliza não sabe cobrar</i></span></a>`;
 const slug=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const fmt=n=>n.toFixed(1).replace('.',',');
 const dt=s=>{const[a,b,c]=s.split('/').map(Number);return new Date(c,b-1,a)};
@@ -121,7 +123,8 @@ function desenhaEnquete(eq){
  el.innerHTML=`<h3>${eq.titulo}</h3>${eq.aviso?`<p class="mt">${eq.aviso}</p>`:''}`+
   ord.map(o=>{const n=votos[o.chave]||0,pc=tot?Math.round(n/tot*100):0;
    return `<button class="op ${meu===o.chave?'sel':''}" data-eq="${eq.id}" data-chave="${o.chave}" aria-pressed="${meu===o.chave}"><span>${o.nome}${meu===o.chave?' ✓ seu voto':''}</span><span class="bar"><i style="width:${pc}%"></i></span><small>${n} voto${n===1?'':'s'} · ${pc}%</small></button>`}).join('')+
-  `<p class="mt">${tot} voto${tot===1?'':'s'} no total · toque num nome para votar${meu?' ou trocar seu voto':''}</p>`;
+  `<p class="mt">${tot} voto${tot===1?'':'s'} no total · toque num nome para votar${meu?' ou trocar seu voto':''}</p>`+
+  (eq.id==='prefeito'?`<div class="graf" aria-label="Gráfico da enquete para prefeito"><h4>📈 Gráfico da corrida para prefeito</h4>`+ord.map(o=>{const n=votos[o.chave]||0,pc=tot?Math.round(n/tot*100):0;return `<div class="gl2"><span class="gn">${o.nome}</span><span class="gb"><i style="width:${pc}%"></i></span><small>${pc}% (${n})</small></div>`}).join('')+`</div>`:'');
  el.querySelectorAll('.op').forEach(b=>b.addEventListener('click',()=>votar(eq,b.dataset.chave)));
 }
 async function votar(eq,chave){
@@ -132,6 +135,45 @@ async function votar(eq,chave){
  try{const r=await fetch(`${API}/hit/${NS}/${chave}`);if(r.ok){votos[chave]=(await r.json()).value;desenhaEnquete(eq)}}catch(e){}
 }
 async function carregaEnquetes(){for(const eq of ENQUETES){await lerVotos(eq);desenhaEnquete(eq)}}
+
+
+/* ---------- Comparador de vereadores ---------- */
+function statsV(v){
+ const D=v.d,media=D.reduce((s,d)=>s+d.p,0)/D.length;
+ const hom=D.filter(d=>d.g==='Homenagens').length;
+ const aprov=D.filter(d=>/aprovad/i.test(d.s)).length;
+ const melhor=[...D].sort((a,b)=>b.p-a.p)[0];
+ return {media,total:D.length,hom,homPc:Math.round(hom/D.length*100),aprov,melhor};
+}
+function comparador(){
+ const opts=V.map(v=>`<option value="${v.s}">${v.n}</option>`).join('');
+ return `<h2>⚖️ Comparador de Vereadores</h2><p class="lead">Escolha dois vereadores e compare lado a lado.</p>
+ <div class="comp">
+  <div class="card"><select id="comp-a" aria-label="Primeiro vereador">${opts}</select><div id="comp-ra"></div></div>
+  <div class="card"><select id="comp-b" aria-label="Segundo vereador">${opts}</select><div id="comp-rb"></div></div>
+ </div>`;
+}
+function desenhaComp(){
+ const lado=(sel,out)=>{
+  const v=V.find(x=>x.s===document.getElementById(sel).value)||V[0],st=statsV(v);
+  document.getElementById(out).innerHTML=`<h3>${v.n}</h3>
+  <div class="linha-c"><span>Nota média</span><b>${fmt(st.media)}/10</b></div>
+  <div class="linha-c"><span>Projetos apresentados</span><b>${st.total}</b></div>
+  <div class="linha-c"><span>Homenagens</span><b>${st.hom} (${st.homPc}%)</b></div>
+  <div class="linha-c"><span>Projetos aprovados</span><b>${st.aprov}</b></div>
+  <div class="linha-c"><span>Melhor projeto</span><b>nota ${st.melhor.p}/10</b></div>
+  <p class="mt">${esc(st.melhor.e)}</p>
+  <a class="bt sec" href="#${v.s}">Ver página do vereador</a>`;
+ };
+ lado('comp-a','comp-ra');lado('comp-b','comp-rb');
+}
+function ligaComparador(){
+ const a=document.getElementById('comp-a'),b=document.getElementById('comp-b');
+ if(!a||!b)return;
+ a.value=V[0].s;b.value=(V[1]||V[0]).s;
+ a.addEventListener('change',desenhaComp);b.addEventListener('change',desenhaComp);
+ desenhaComp();
+}
 
 /* ---------- Placar da Semana ---------- */
 function cartaoProjeto(x,titulo){
@@ -238,12 +280,13 @@ function home(){
  <div class="grid">${ENQUETES.map(eq=>`<div class="card ${eq.cls}" id="eq-${eq.id}"><h3>${eq.titulo}</h3><p class="mt">Carregando votos…</p></div>`).join('')}</div>
  ${placar()}
  ${rankingGeral()}
+ ${comparador()}
  ${rankingHomenagem()}
  ${busca()}
  ${NOTAS}${REGRA}
  ${ZAP}
  ${RODAPE}`;
- ligaBotoesProjeto();ligaBusca();carregaEnquetes();
+ ligaBotoesProjeto();ligaBusca();ligaComparador();carregaEnquetes();
 }
 function page(v){
  document.title=v.n+': projetos na Câmara de Itumbiara';
