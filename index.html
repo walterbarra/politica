@@ -106,7 +106,7 @@ const API='https://abacus.jasoncameron.dev';
 const ENQUETES=[
  {id:'melhor',cls:'melhor',titulo:'⭐ Quem é o MELHOR vereador?',ops:V.map(v=>({nome:v.n,chave:'melhor-'+v.s}))},
  {id:'pior',cls:'pior',titulo:'👎 Quem é o PIOR vereador?',ops:V.map(v=>({nome:v.n,chave:'pior-'+v.s}))},
- {id:'prefeito',cls:'prefeito',titulo:'🏛️ Se a eleição para PREFEITO fosse hoje, em quem você votaria?',aviso:'Enquete informal, sem valor científico.',ops:['Gugu Nader','Wagner Martins','Daniel Agrobom','Márcio','Dr. Clayton'].map(n=>({nome:n,chave:'prefeito-'+slug(n)}))}
+ {id:'prefeito',cls:'prefeito',titulo:'🏛️ Se a eleição para PREFEITO fosse hoje, em quem você votaria?',aviso:'Enquete informal, sem valor científico.',ops:['Gugu Nader','Wagner Martins','Daniel Agrobom','Márcio','Dr. Clayton','Neto Carfan'].map(n=>({nome:n,chave:'prefeito-'+slug(n)}))}
 ];
 const votos={};
 async function lerVotos(eq){
