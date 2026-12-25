@@ -179,6 +179,37 @@ function ligaComparador(){
  desenhaComp();
 }
 
+
+/* ---------- Projetos em Duplicidade ---------- */
+const DUPLICIDADES=[
+ {tema:'Utilidade pública da AGNEP — ementa idêntica, palavra por palavra',itens:[
+  {autor:'Dr. José Orestes',proj:'PL 98/2026',data:'23/11/2026',sit:'Em Tramitação',resumo:'Declara de utilidade pública municipal a AGNEP – associação Goiana núcleo esportivo e paraesportivo.'},
+  {autor:'Gilmar Vasconcelos',proj:'PL 78/2026',data:'data não informada',sit:'Protocolado',resumo:'Mesma entidade, mesmo texto, outro autor.'}]},
+ {tema:'Sensor de glicose gratuito para diabéticos — arquivado com um, reapresentado por outro',itens:[
+  {autor:'Radivair',proj:'PL 13/2025',data:'10/03/2025',sit:'Arquivado',resumo:'Distribuição gratuita de sensor medidor de glicose digital para diabéticos tipo I e pacientes oncológicos.'},
+  {autor:'Pastor Ailton',proj:'PL 147/2025',data:'04/11/2025 (8 meses depois)',sit:'Em Tramitação',resumo:'Fornecimento gratuito de sensores digitais de monitoramento contínuo de glicose e insumos.'}]},
+ {tema:'Fila de espera da saúde — lei aprovada em 2022, dois projetos novos em dezembro de 2026',itens:[
+  {autor:'Henrique Borges',proj:'PL 26/2022',data:'22/02/2022',sit:'Aprovado',resumo:'Publicação na internet da lista de espera de consultas, exames e cirurgias.'},
+  {autor:'Radivair',proj:'PL 104/2026',data:'07/12/2026',sit:'Em Tramitação',resumo:'Preserva tempo de espera e garante informação em cancelamento de consultas e exames.'},
+  {autor:'Dr. Alcides Pacheco',proj:'PL 121/2026',data:'10/12/2026 (3 dias depois)',sit:'Em Tramitação',resumo:'Diretrizes para o incentivo à transparência das filas de espera, sem obrigação prática.'}]},
+ {tema:'Cães de raças perigosas — dois projetos no mesmo dia, números consecutivos',itens:[
+  {autor:'Pastor Ailton',proj:'PL 70/2025',data:'04/08/2025',sit:'Arquivado',resumo:'Proíbe circulação de cães de raças potencialmente perigosas perto de escolas.'},
+  {autor:'Samir Júnior',proj:'PL 71/2025',data:'04/08/2025 (mesmo dia)',sit:'Em Tramitação',resumo:'Obriga focinheira e regras para condução de cães de grande porte e raças perigosas.'}]},
+ {tema:'Calçadas e acessibilidade — tema aprovado em 2021, reapresentado em 2024',itens:[
+  {autor:'Liliane Costa',proj:'PL 100/2021',data:'13/09/2021',sit:'Aprovado',resumo:'Adequação das calçadas às normas ABNT e acessibilidade.'},
+  {autor:'Zezé Preto',proj:'PL 157/2024',data:'10/12/2024 (39 meses depois)',sit:'Aprovado',resumo:'Nivelamento e padronização das calçadas.'}]},
+ {tema:'Pequenos negócios — aprovado em 2021/2023, volta como diretrizes em 2026',itens:[
+  {autor:'Dr. José Orestes',proj:'PL 35/2021 e 21/2023',data:'2021 e 2023',sit:'Aprovados',resumo:'Tratamento favorecido a microempresas.'},
+  {autor:'Dr. Alcides Pacheco',proj:'PL 109/2026',data:'07/12/2026',sit:'Em Tramitação',resumo:'Diretrizes para incentivo e valorização dos pequenos negócios locais.'}]}
+];
+function duplicidade(){
+ return `<h2>🔁 Projetos em Duplicidade</h2><p class="lead">Temas que já tinham sido apresentados por outro vereador. Semelhança não prova cópia — mas a população merece saber quem apresentou primeiro.</p>`+
+ DUPLICIDADES.map(g=>`<div class="card"><h3>${g.tema}</h3>`+
+  g.itens.map((x,i)=>`<p>${i===0?'🟢 <b>Primeiro:</b>':'🔁 <b>Duplicidade:</b>'} <b>${x.autor}</b> — ${x.proj}, apresentado em ${x.data} (${x.sit})<br><span class="mt">${x.resumo}</span></p>`).join('')+
+  `</div>`).join('')+
+ `<p class="mt">E o molde repetido: 205 dos 405 projetos (51%) são homenagens e utilidade pública com a mesma redação, mudando só o nome do homenageado.</p>`;
+}
+
 /* ---------- Placar da Semana ---------- */
 function cartaoProjeto(x,titulo){
  const{v,d}=x;
@@ -285,6 +316,7 @@ function home(){
  ${placar()}
  ${rankingGeral()}
  ${comparador()}
+ ${duplicidade()}
  ${rankingHomenagem()}
  ${busca()}
  ${NOTAS}${REGRA}
