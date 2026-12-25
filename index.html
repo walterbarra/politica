@@ -61,7 +61,7 @@ footer{border-top:1px solid #3a2f1a;margin-top:36px;padding-top:18px;color:#cbbd
 
 .sugestoes{max-width:640px;margin:28px auto;text-align:left}.sugestoes input,.sugestoes textarea{width:100%;box-sizing:border-box;margin:6px 0;padding:12px;border-radius:10px;border:1px solid #555;background:rgba(255,255,255,.06);color:inherit;font:inherit}.radar{flex:none;margin-left:auto}.radar .sweep{transform-origin:32px 32px;animation:varredura 4s linear infinite}@keyframes varredura{to{transform:rotate(360deg)}}.radar .blip{animation:pulso 2s ease-in-out infinite}.radar .b2{animation-delay:.7s}.radar .b3{animation-delay:1.3s}@keyframes pulso{0%,100%{opacity:.25}50%{opacity:1}}
 .comp{display:grid;grid-template-columns:1fr 1fr;gap:16px}.comp select{width:100%;padding:12px;border-radius:10px;border:1px solid #4a3a17;background:#14100a;color:#f5ead2;font:inherit;margin-bottom:10px}.comp .linha-c{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #332913}.comp .linha-c b{color:#ffd873;white-space:nowrap}@media(max-width:560px){.comp{grid-template-columns:1fr}}
-.graf{margin-top:14px}.graf .gl2{display:flex;align-items:center;gap:10px;margin:8px 0}.graf .gn{min-width:130px;font-weight:700}.graf .gb{flex:1;height:22px;background:#332913;border-radius:8px;overflow:hidden}.graf .gb i{display:block;height:100%;background:linear-gradient(90deg,#b8860b,#ffd873);transition:width .6s}.graf small{color:#cbbd97;white-space:nowrap}</style>
+.graf{margin-top:14px}.graf .gl2{display:flex;align-items:center;gap:10px;margin:8px 0}.graf .gn{min-width:130px;font-weight:700}.graf .gb{flex:1;height:22px;background:#332913;border-radius:8px;overflow:hidden}.graf .gb i{display:block;height:100%;background:linear-gradient(90deg,#b8860b,#ffd873);transition:width .6s}.graf small{color:#cbbd97;white-space:nowrap}.comp-sel{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}.comp-sel label{font-weight:700;color:#ffd873}.comp-sel select{width:100%;padding:12px;border-radius:10px;border:1px solid #4a3a17;background:#14100a;color:#f5ead2;font:inherit;margin-top:6px}.comp-linha{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;align-items:start;padding:9px 0;border-bottom:1px solid #332913}.comp-linha b{color:#ffd873}.comp-cab b{font-size:1.05rem}.comp-rot{color:#cbbd97}@media(max-width:560px){.comp-sel{grid-template-columns:1fr}.comp-linha{grid-template-columns:1fr 1fr}.comp-rot{grid-column:1/-1}}</style>
 </head>
 <body>
 <main id="app"></main>
@@ -147,25 +147,29 @@ function statsV(v){
 }
 function comparador(){
  const opts=V.map(v=>`<option value="${v.s}">${v.n}</option>`).join('');
- return `<h2>⚖️ Comparador de Vereadores</h2><p class="lead">Escolha dois vereadores e compare lado a lado.</p>
- <div class="comp">
-  <div class="card"><select id="comp-a" aria-label="Primeiro vereador">${opts}</select><div id="comp-ra"></div></div>
-  <div class="card"><select id="comp-b" aria-label="Segundo vereador">${opts}</select><div id="comp-rb"></div></div>
+ return `<h2>⚖️ Comparador de Vereadores</h2><p class="lead">Escolha os dois vereadores e compare lado a lado, sem rolar a tela.</p>
+ <div class="card">
+  <div class="comp-sel">
+   <label>Primeiro vereador<select id="comp-a" aria-label="Primeiro vereador">${opts}</select></label>
+   <label>Segundo vereador<select id="comp-b" aria-label="Segundo vereador">${opts}</select></label>
+  </div>
+  <div id="comp-resultado"></div>
  </div>`;
 }
 function desenhaComp(){
- const lado=(sel,out)=>{
-  const v=V.find(x=>x.s===document.getElementById(sel).value)||V[0],st=statsV(v);
-  document.getElementById(out).innerHTML=`<h3>${v.n}</h3>
-  <div class="linha-c"><span>Nota média</span><b>${fmt(st.media)}/10</b></div>
-  <div class="linha-c"><span>Projetos apresentados</span><b>${st.total}</b></div>
-  <div class="linha-c"><span>Homenagens</span><b>${st.hom} (${st.homPc}%)</b></div>
-  <div class="linha-c"><span>Projetos aprovados</span><b>${st.aprov}</b></div>
-  <div class="linha-c"><span>Melhor projeto</span><b>nota ${st.melhor.p}/10</b></div>
-  <p class="mt">${esc(st.melhor.e)}</p>
-  <a class="bt sec" href="#${v.s}">Ver página do vereador</a>`;
- };
- lado('comp-a','comp-ra');lado('comp-b','comp-rb');
+ const va=V.find(x=>x.s===document.getElementById('comp-a').value)||V[0];
+ const vb=V.find(x=>x.s===document.getElementById('comp-b').value)||V[1]||V[0];
+ const a=statsV(va),b=statsV(vb);
+ const linha=(rot,x,y)=>`<div class="comp-linha"><span class="comp-rot">${rot}</span><b>${x}</b><b>${y}</b></div>`;
+ document.getElementById('comp-resultado').innerHTML=`
+  <div class="comp-linha comp-cab"><span class="comp-rot"></span><b>${va.n}</b><b>${vb.n}</b></div>
+  ${linha('Nota média',fmt(a.media)+'/10',fmt(b.media)+'/10')}
+  ${linha('Projetos apresentados',a.total,b.total)}
+  ${linha('Homenagens',a.hom+' ('+a.homPc+'%)',b.hom+' ('+b.homPc+'%)')}
+  ${linha('Projetos aprovados',a.aprov,b.aprov)}
+  ${linha('Melhor projeto','nota '+a.melhor.p+'/10','nota '+b.melhor.p+'/10')}
+  <div class="comp-linha"><span class="comp-rot">Melhor projeto de cada um</span><span>${esc(a.melhor.e)}</span><span>${esc(b.melhor.e)}</span></div>
+  <div class="comp-linha"><span class="comp-rot"></span><a class="bt sec" href="#${va.s}">Ver ${va.n}</a><a class="bt sec" href="#${vb.s}">Ver ${vb.n}</a></div>`;
 }
 function ligaComparador(){
  const a=document.getElementById('comp-a'),b=document.getElementById('comp-b');
